@@ -1,31 +1,66 @@
+
 import { menu } from "@/content_file/headerMenu";
-const home = () => {
+
+const Home = () => {
   return (
-    <div>
-      <header className="bg-gray-900 h-[80px] p-5 flex flex-col justify-center items-center sm:flex sm:items-start">
-        <div className="text-white font-bold text-[26px]">P.P.SAVANI VIDHYAMANDIR</div>
-        <div className="w-full flex justify-center gap-1 sm:flex sm:items-center sm:justify-center">
-          {menu.map((menu, index) => (
-            <div key={index}>
-              <div className="bg-amber-500 p-1 px-2 text-[13px] font-bold sm:text-[15px]">{menu}</div>
+    <div className="min-h-svh flex flex-col">
+
+      {/* Header */}
+      <header className="bg-gray-900 w-full px-3 py-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-between sm:px-5">
+
+        <div className="text-white font-bold text-lg text-center sm:text-xl md:text-2xl">
+          P.P. SAVANI VIDHYAMANDIR
+        </div>
+
+        <nav className="w-full flex flex-wrap justify-center items-center gap-1 sm:w-auto">
+          {menu.map((item, index) => (
+            <div
+              key={index}
+              className="bg-amber-500 p-2 text-xs font-bold sm:text-sm"
+            >
+              {item}
             </div>
           ))}
-        </div>
+        </nav>
+
       </header>
-      <div className="h-[calc(100vh-80px)] w-full bg-[url('/Images/bgImage.png')] bg-cover bg-center bg-no-repeat">
-        <div className="bg-black/60 h-full w-full text-amber-50  text-center flex flex-col justify-between items-center">
-          <div className="text-2xl sm:text-5xl font-semibold mt-25">
-            <p>WELCOME</p>
-            <p>To</p>
-            <p>P.P.SAVANI VIDHYAMANDIR</p>
-            <p>TAPI TALENT SEARCH EXAMINATION 2027</p>
+
+      {/* Hero Section */}
+      <main className="relative flex-1 min-h-[500px] w-full bg-[url('/Images/bgImage.png')] bg-cover bg-center bg-no-repeat">
+
+        <div className="absolute inset-0 bg-black/60 flex flex-col justify-between items-center text-center text-amber-50 px-3 py-10">
+
+          {/* Main Heading */}
+          <div className="mt-10 sm:mt-16 md:mt-20 font-semibold leading-tight">
+            <p className="text-3xl sm:text-4xl md:text-5xl">
+              WELCOME
+            </p>
+
+            <p className="text-2xl sm:text-3xl md:text-4xl my-2">
+              To
+            </p>
+
+            <p className="text-2xl sm:text-4xl md:text-5xl">
+              P.P. SAVANI VIDHYAMANDIR
+            </p>
+
+            <p className="text-xl sm:text-3xl md:text-4xl mt-4">
+              TAPI TALENT SEARCH EXAMINATION 2027
+            </p>
           </div>
-          <div className="bg-gray-950/80 w-full">
-            <p className="text">Developed by VayuSoftwares</p>
+
+          {/* Footer */}
+          <div className="bg-gray-950/80 w-full py-3">
+            <p className="text-sm sm:text-base">
+              Developed by VayuSoftwares
+            </p>
           </div>
+
         </div>
-      </div>
+      </main>
+
     </div>
-  )
-}
-export default home;
+  );
+};
+
+export default Home;

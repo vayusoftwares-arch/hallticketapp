@@ -1,0 +1,1 @@
+export const menu= ["Home","Exam Form","Download Hall Ticket"]

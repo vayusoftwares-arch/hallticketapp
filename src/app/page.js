@@ -1,6 +1,6 @@
 
 import { menu } from "@/content_file/headerMenu";
-
+import Link from "next/link";
 const Home = () => {
   return (
     <div className="min-h-svh flex flex-col">
@@ -14,12 +14,13 @@ const Home = () => {
 
         <nav className="w-full flex flex-wrap justify-center items-center gap-1 sm:w-auto">
           {menu.map((item, index) => (
-            <div
+            <Link
+              href={item.path}
               key={index}
               className="bg-amber-500 p-2 text-xs font-bold sm:text-sm"
             >
-              {item}
-            </div>
+              {item.name}
+            </Link>
           ))}
         </nav>
 

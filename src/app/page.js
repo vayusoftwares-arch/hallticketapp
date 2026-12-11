@@ -1,6 +1,7 @@
 
 import { menu } from "@/content_file/headerMenu";
 import Link from "next/link";
+import Image from "next/image";
 const Home = () => {
   return (
     <div className="min-h-svh flex flex-col">
@@ -30,9 +31,17 @@ const Home = () => {
       <main className="relative flex-1 min-h-[500px] w-full bg-[url('/Images/bgImage.png')] bg-cover bg-center bg-no-repeat">
 
         <div className="absolute inset-0 bg-black/60 flex flex-col justify-between items-center text-center text-amber-50 px-3 py-10">
-
+          <div className="flex h-40 w-40 items-center justify-center">
+            <Image
+              src="/Images/logo.png"
+              alt="School Logo"
+              width={500}
+              height={500}
+              className="h-full w-full object-contain"
+            />
+          </div>
           {/* Main Heading */}
-          <div className="mt-10 sm:mt-16 md:mt-20 font-semibold leading-tight">
+          <div className="mt-[-100px] font-semibold leading-tight">
             <p className="text-3xl sm:text-4xl md:text-5xl">
               WELCOME
             </p>

@@ -183,9 +183,19 @@ export default function StudentForm() {
                         <input
                             type="tel"
                             name="phone"
-                            placeholder="Enter phone number"
+                            placeholder="Enter 10 digit phone number"
                             value={formData.phone}
-                            onChange={handleChange}
+                            onChange={(e) => {
+                                const value = e.target.value;
+
+                                if (/^\d{0,10}$/.test(value)) {
+                                    handleChange(e);
+                                }
+                            }}
+                            minLength={10}
+                            maxLength={10}
+                            pattern="[0-9]{10}"
+                            title="Please enter exactly 10 digits"
                             className="w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required
                         />

@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const API_URL = "https://backend-hallticket-ppsvm.onrender.com/ExamApi";
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export const submitStudentForm = async (formData) => {
   try {

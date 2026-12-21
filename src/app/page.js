@@ -1,8 +1,12 @@
 
+"use client";
 import { menu } from "@/content_file/headerMenu";
 import Link from "next/link";
 import Image from "next/image";
+import axios from "axios";
+
 const Home = () => {
+  
   return (
     <div className="min-h-svh flex flex-col">
 
@@ -68,7 +72,6 @@ const Home = () => {
 
         </div>
       </main>
-
     </div>
   );
 };

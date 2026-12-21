@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-
+import { submitStudentForm } from "@/api/formApi"
 export default function StudentForm() {
     const [formData, setFormData] = useState({
         fullName: "",
@@ -22,20 +22,34 @@ export default function StudentForm() {
         });
     };
 
-    const handleSubmit = (e) => {
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log(formData);
-        alert("Form submitted successfully!");
-        setFormData({
-            fullName: "",
-            className: "",
-            medium: "",
-            schoolName: "",
-            address: "",
-            phone: "",
-            email: "",
-        });
+
+        try {
+            const response = await submitStudentForm(formData);
+
+            if (response.success) {
+                alert("Form submitted successfully!");
+                setFormData({
+                    fullName: "",
+                    className: "",
+                    medium: "",
+                    schoolName: "",
+                    address: "",
+                    phone: "",
+                    email: ""
+                });
+            }
+        } catch (error) {
+            console.error("Submission Error:", error);
+            alert(
+                error.response?.data?.message ||
+                "Something went wrong. Please try again."
+            );
+        }
     };
+
 
     return (
         <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-sky-50 via-blue-50 to-purple-100 px-4 py-12">

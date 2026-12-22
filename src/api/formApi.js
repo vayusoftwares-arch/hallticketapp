@@ -15,3 +15,18 @@ export const submitStudentForm = async (formData) => {
     throw error;
   }
 };
+
+
+export const candidatePhone = async (phone) => {
+    const response = await axios.post(
+        `${API_URL}/download`,
+        {
+            Phone: phone
+        },
+        {
+            responseType: "blob"
+        }
+    );
+
+    return response.data;
+};

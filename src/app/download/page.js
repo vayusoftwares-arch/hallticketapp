@@ -4,8 +4,9 @@
 import Image from "next/image";
 import { useState } from "react";
 import axios from "axios";
+import { candidatePhone } from "@/api/formApi";
 
-const DownloadHallTicket=()=>{
+const DownloadHallTicket = () => {
 
     const [phone, setPhone] = useState("");
     const [loading, setLoading] = useState(false);
@@ -23,17 +24,8 @@ const DownloadHallTicket=()=>{
         try {
             setLoading(true);
 
-            const response = await axios.post(
-                `${process.env.NEXT_PUBLIC_API_URL}/download-hallticket`,
-                { phone },
-                { responseType: "blob" }
-            );
-
-            const fileURL = window.URL.createObjectURL(
-                new Blob([response.data], {
-                    type: "application/pdf"
-                })
-            );
+            const response = await candidatePhone(phone)
+            const fileURL = window.URL.createObjectURL(response);
 
             const link = document.createElement("a");
             link.href = fileURL;
@@ -43,7 +35,9 @@ const DownloadHallTicket=()=>{
             link.click();
             link.remove();
 
-            window.URL.revokeObjectURL(fileURL);
+            setTimeout(() => {
+                window.URL.revokeObjectURL(fileURL);
+            }, 1000);
 
         } catch (error) {
             setError(

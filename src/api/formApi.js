@@ -12,8 +12,6 @@ export const submitStudentForm = async (formData) => {
     return response.data;
 
   } catch (error) {
-    console.error("Form API Error:", error);
-
     throw error;
   }
 };

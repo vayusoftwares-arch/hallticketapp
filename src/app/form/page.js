@@ -6,13 +6,13 @@ import { useState } from "react";
 import { submitStudentForm } from "@/api/formApi"
 export default function StudentForm() {
     const [formData, setFormData] = useState({
-        fullName: "",
-        className: "",
-        medium: "",
-        schoolName: "",
-        address: "",
-        phone: "",
-        email: "",
+        FullName: "",
+        ClassName: "",
+        Medium: "",
+        SchoolName: "",
+        Address: "",
+        Phone: "",
+        Email: "",
     });
 
     const handleChange = (e) => {
@@ -32,21 +32,26 @@ export default function StudentForm() {
             if (response.success) {
                 alert("Form submitted successfully!");
                 setFormData({
-                    fullName: "",
-                    className: "",
-                    medium: "",
-                    schoolName: "",
-                    address: "",
-                    phone: "",
-                    email: ""
+                    FullName: "",
+                    ClassName: "",
+                    Medium: "",
+                    SchoolName: "",
+                    Address: "",
+                    Phone: "",
+                    Email: "",
                 });
             }
         } catch (error) {
-            console.error("Submission Error:", error);
-            alert(
-                error.response?.data?.message ||
-                "Something went wrong. Please try again."
-            );
+
+            if (error.response?.status === 409) {
+                alert("This phone number is already registered!");
+            }
+            else {
+                alert(
+                    error.response?.data?.message ||
+                    "Something went wrong. Please try again."
+                );
+            }
         }
     };
 
@@ -103,9 +108,9 @@ export default function StudentForm() {
 
                         <input
                             type="text"
-                            name="fullName"
+                            name="FullName"
                             placeholder="Enter your full name"
-                            value={formData.fullName}
+                            value={formData.FullName}
                             onChange={handleChange}
                             className="w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required
@@ -119,8 +124,8 @@ export default function StudentForm() {
                         </label>
 
                         <select
-                            name="className"
-                            value={formData.className}
+                            name="ClassName"
+                            value={formData.ClassName}
                             onChange={handleChange}
                             className="w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required
@@ -142,8 +147,8 @@ export default function StudentForm() {
                         </label>
 
                         <select
-                            name="medium"
-                            value={formData.medium}
+                            name="Medium"
+                            value={formData.Medium}
                             onChange={handleChange}
                             className="w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required
@@ -162,9 +167,9 @@ export default function StudentForm() {
 
                         <input
                             type="text"
-                            name="schoolName"
+                            name="SchoolName"
                             placeholder="Enter your school name"
-                            value={formData.schoolName}
+                            value={formData.SchoolName}
                             onChange={handleChange}
                             className="w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required
@@ -178,10 +183,10 @@ export default function StudentForm() {
                         </label>
 
                         <textarea
-                            name="address"
+                            name="Address"
                             rows={3}
                             placeholder="Enter your complete address"
-                            value={formData.address}
+                            value={formData.Address}
                             onChange={handleChange}
                             className="w-full resize-none rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required
@@ -196,9 +201,9 @@ export default function StudentForm() {
 
                         <input
                             type="tel"
-                            name="phone"
+                            name="Phone"
                             placeholder="Enter 10 digit phone number"
-                            value={formData.phone}
+                            value={formData.Phone}
                             onChange={(e) => {
                                 const value = e.target.value;
 
@@ -223,9 +228,9 @@ export default function StudentForm() {
 
                         <input
                             type="email"
-                            name="email"
+                            name="Email"
                             placeholder="Enter email address"
-                            value={formData.email}
+                            value={formData.Email}
                             onChange={handleChange}
                             className="w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required

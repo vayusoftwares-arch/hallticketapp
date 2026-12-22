@@ -13,6 +13,6 @@ export const menu = [
   {
     id: 3,
     name: "Download Hall Ticket",
-    path: "/DownloadsH"
+    path: "/download"
   },
 ];

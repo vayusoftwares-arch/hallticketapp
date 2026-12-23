@@ -41,3 +41,8 @@ export const SyllabusByMobile = async (phone) => {
     console.log(response.data)
     return response.data;
 };
+
+// export const getExamStats = async () => {
+//   const response = await axios.get(`${API_URL}/status`);
+//   return response.data;
+// };

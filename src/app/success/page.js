@@ -3,6 +3,12 @@
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
+const MAP_EMBED_SRC =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.5508738089147!2d73.4292986740125!3d21.13046468428002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be078ce451f1b81%3A0xcb2a8caaa4bde2d8!2sP%20P%20Savani%20Vidhyamandir%20-%20Vyara!5e0!3m2!1sen!2sin!4v1798052260571!5m2!1sen!2sin";
+
+const MAP_EXTERNAL_URL =
+  "https://www.google.com/maps/search/?api=1&query=P+P+Savani+Vidhyamandir+-+Vyara";
+
 const SYLLABUS_MAP = {
   "Class 5": {
     gujarati: "/syllabus/guj/TTS-syllabus-gu-5.pdf",
@@ -107,9 +113,37 @@ const SuccessContent = () => {
               </div>
             ) : (
               <p className="mt-2 text-sm text-slate-600">
-                Is class aur medium ke liye syllabus PDF available nahi hai.
+                there is no Syllabus for these clas
               </p>
             )}
+          </div>
+
+          {/* Exam Center Google Map */}
+          <div className="w-full overflow-hidden rounded-2xl border border-white/40 bg-white/70 p-4 text-slate-800 shadow-lg backdrop-blur-md">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h2 className="text-base font-bold text-slate-900">
+                Exam Center Location
+              </h2>
+              <a
+                href={MAP_EXTERNAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-slate-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-slate-800"
+              >
+                Open Map
+              </a>
+            </div>
+
+            <div className="h-60 w-full overflow-hidden rounded-xl border border-slate-900/10">
+              <iframe
+                src={MAP_EMBED_SRC}
+                title="P P Savani Vidhyamandir - Vyara Location"
+                className="h-full w-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
           </div>
         </div>
       </div>

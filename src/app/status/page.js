@@ -35,7 +35,7 @@ export default function StatusPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-slate-50 p-6 text-sm text-slate-600">
+      <main className="min-h-screen bg-slate-50 p-3 text-xs text-slate-600 sm:p-6 sm:text-sm">
         Loading stats...
       </main>
     );
@@ -43,7 +43,7 @@ export default function StatusPage() {
 
   if (error) {
     return (
-      <main className="min-h-screen bg-slate-50 p-6 text-sm font-medium text-rose-600">
+      <main className="min-h-screen bg-slate-50 p-3 text-xs font-medium text-rose-600 sm:p-6 sm:text-sm">
         {error}
       </main>
     );
@@ -54,61 +54,68 @@ export default function StatusPage() {
   const unmatchedCount = stats?.unmatchedCount ?? 0;
 
   return (
-    <main className="min-h-screen bg-slate-50 py-8">
-      <div className="mx-auto max-w-5xl space-y-6 px-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <main className="min-h-screen bg-slate-50 py-2.5 sm:py-8">
+      <div className="mx-auto max-w-5xl space-y-2.5 px-2.5 sm:space-y-6 sm:px-6">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-2xl">
               Exam Registration Status
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="hidden text-sm text-slate-500 sm:block">
               Medium-wise and class-wise live registration summary
             </p>
           </div>
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 sm:px-3 sm:py-1 sm:text-xs">
             Classes 5–10
           </span>
         </div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-4">
-          <div className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-sm">
-            <div className="font-medium text-indigo-600">Total</div>
-            <div className="mt-1 text-2xl font-bold text-slate-900">
+        <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-4 sm:gap-4">
+          <div className="rounded-lg border border-indigo-200 bg-white px-2 py-1.5 shadow-sm sm:rounded-2xl sm:p-4">
+            <div className="text-[10px] font-medium text-indigo-600 sm:text-sm">
+              Total
+            </div>
+            <div className="text-base font-bold leading-tight text-slate-900 sm:mt-1 sm:text-2xl">
               {stats?.totalCandidates ?? 0}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 shadow-sm">
-            <div className="font-medium text-amber-700">Gujarati</div>
-            <div className="mt-1 text-2xl font-bold text-amber-950">
+          <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-2 py-1.5 shadow-sm sm:rounded-2xl sm:p-4">
+            <div className="text-[10px] font-medium text-amber-700 sm:text-sm">
+              Gujarati
+            </div>
+            <div className="text-base font-bold leading-tight text-amber-950 sm:mt-1 sm:text-2xl">
               {stats?.totalGujarati ?? 0}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4 shadow-sm">
-            <div className="font-medium text-sky-700">English</div>
-            <div className="mt-1 text-2xl font-bold text-sky-950">
+          <div className="rounded-lg border border-sky-200 bg-sky-50/70 px-2 py-1.5 shadow-sm sm:rounded-2xl sm:p-4">
+            <div className="text-[10px] font-medium text-sky-700 sm:text-sm">
+              English
+            </div>
+            <div className="text-base font-bold leading-tight text-sky-950 sm:mt-1 sm:text-2xl">
               {stats?.totalEnglish ?? 0}
             </div>
           </div>
 
           <div
-            className={`rounded-2xl border p-4 shadow-sm ${
+            className={`rounded-lg border px-2 py-1.5 shadow-sm sm:rounded-2xl sm:p-4 ${
               unmatchedCount > 0
                 ? "border-rose-200 bg-rose-50/80"
                 : "border-emerald-200 bg-emerald-50/70"
             }`}
           >
             <div
-              className={`font-medium ${
+              className={`text-[10px] font-medium sm:text-sm ${
                 unmatchedCount > 0 ? "text-rose-700" : "text-emerald-700"
               }`}
             >
               Unmatched
             </div>
             <div
-              className={`mt-1 text-2xl font-bold ${
+              className={`text-base font-bold leading-tight sm:mt-1 sm:text-2xl ${
                 unmatchedCount > 0 ? "text-rose-950" : "text-emerald-950"
               }`}
             >
@@ -118,14 +125,14 @@ export default function StatusPage() {
         </div>
 
         {/* Combined Total (Gujarati + English) for Class 5 to 10 */}
-        <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900">
+        <section className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm sm:space-y-3 sm:rounded-2xl sm:p-5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="h-2 w-2 rounded-full bg-indigo-600 sm:h-2.5 sm:w-2.5" />
+            <h2 className="text-xs font-bold text-slate-900 sm:text-base">
               Combined Total (Gujarati + English · Class 5 to 10)
             </h2>
           </div>
-          <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-6">
+          <div className="grid grid-cols-6 gap-1 sm:gap-3">
             {CLASSES.map((cls) => {
               const key = `class${cls}`;
               const combinedTotal =
@@ -134,12 +141,13 @@ export default function StatusPage() {
               return (
                 <div
                   key={`total-${cls}`}
-                  className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5"
+                  className="rounded-md border border-indigo-100 bg-indigo-50/50 px-1 py-1.5 text-center sm:rounded-xl sm:p-3.5 sm:text-left"
                 >
-                  <div className="text-xs font-medium text-indigo-700">
-                    Class {cls}
+                  <div className="text-[9px] font-medium text-indigo-700 sm:text-xs">
+                    C{cls}
+                    <span className="hidden sm:inline">lass {cls}</span>
                   </div>
-                  <div className="mt-1 text-xl font-bold text-slate-900">
+                  <div className="text-sm font-bold leading-tight text-slate-900 sm:mt-1 sm:text-xl">
                     {combinedTotal}
                   </div>
                 </div>
@@ -149,23 +157,24 @@ export default function StatusPage() {
         </section>
 
         {/* Gujarati Medium */}
-        <section className="space-y-3 rounded-2xl border border-amber-200/80 bg-white p-5 shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-            <h2 className="text-base font-bold text-slate-900">
+        <section className="space-y-1.5 rounded-xl border border-amber-200/80 bg-white p-2.5 shadow-sm sm:space-y-3 sm:rounded-2xl sm:p-5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="h-2 w-2 rounded-full bg-amber-500 sm:h-2.5 sm:w-2.5" />
+            <h2 className="text-xs font-bold text-slate-900 sm:text-base">
               Gujarati Medium (Class 5 to 10)
             </h2>
           </div>
-          <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-6">
+          <div className="grid grid-cols-6 gap-1 sm:gap-3">
             {CLASSES.map((cls) => (
               <div
                 key={`guj-${cls}`}
-                className="rounded-xl border border-amber-100 bg-amber-50/50 p-3.5"
+                className="rounded-md border border-amber-100 bg-amber-50/50 px-1 py-1.5 text-center sm:rounded-xl sm:p-3.5 sm:text-left"
               >
-                <div className="text-xs font-medium text-amber-700">
-                  Class {cls}
+                <div className="text-[9px] font-medium text-amber-700 sm:text-xs">
+                  C{cls}
+                  <span className="hidden sm:inline">lass {cls}</span>
                 </div>
-                <div className="mt-1 text-xl font-bold text-amber-950">
+                <div className="text-sm font-bold leading-tight text-amber-950 sm:mt-1 sm:text-xl">
                   {gujaratiByClass[`class${cls}`] ?? 0}
                 </div>
               </div>
@@ -174,23 +183,24 @@ export default function StatusPage() {
         </section>
 
         {/* English Medium */}
-        <section className="space-y-3 rounded-2xl border border-sky-200/80 bg-white p-5 shadow-sm">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-sky-500" />
-            <h2 className="text-base font-bold text-slate-900">
+        <section className="space-y-1.5 rounded-xl border border-sky-200/80 bg-white p-2.5 shadow-sm sm:space-y-3 sm:rounded-2xl sm:p-5">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="h-2 w-2 rounded-full bg-sky-500 sm:h-2.5 sm:w-2.5" />
+            <h2 className="text-xs font-bold text-slate-900 sm:text-base">
               English Medium (Class 5 to 10)
             </h2>
           </div>
-          <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-6">
+          <div className="grid grid-cols-6 gap-1 sm:gap-3">
             {CLASSES.map((cls) => (
               <div
                 key={`eng-${cls}`}
-                className="rounded-xl border border-sky-100 bg-sky-50/50 p-3.5"
+                className="rounded-md border border-sky-100 bg-sky-50/50 px-1 py-1.5 text-center sm:rounded-xl sm:p-3.5 sm:text-left"
               >
-                <div className="text-xs font-medium text-sky-700">
-                  Class {cls}
+                <div className="text-[9px] font-medium text-sky-700 sm:text-xs">
+                  C{cls}
+                  <span className="hidden sm:inline">lass {cls}</span>
                 </div>
-                <div className="mt-1 text-xl font-bold text-sky-950">
+                <div className="text-sm font-bold leading-tight text-sky-950 sm:mt-1 sm:text-xl">
                   {englishByClass[`class${cls}`] ?? 0}
                 </div>
               </div>

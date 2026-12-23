@@ -144,8 +144,8 @@ export default function StatusPage() {
                   className="rounded-md border border-indigo-100 bg-indigo-50/50 px-1 py-1.5 text-center sm:rounded-xl sm:p-3.5 sm:text-left"
                 >
                   <div className="text-[9px] font-medium text-indigo-700 sm:text-xs">
-                    C{cls}
-                    <span className="hidden sm:inline">lass {cls}</span>
+                    <span className="sm:hidden">C{cls}</span>
+                    <span className="hidden sm:inline">Class {cls}</span>
                   </div>
                   <div className="text-sm font-bold leading-tight text-slate-900 sm:mt-1 sm:text-xl">
                     {combinedTotal}
@@ -171,8 +171,8 @@ export default function StatusPage() {
                 className="rounded-md border border-amber-100 bg-amber-50/50 px-1 py-1.5 text-center sm:rounded-xl sm:p-3.5 sm:text-left"
               >
                 <div className="text-[9px] font-medium text-amber-700 sm:text-xs">
-                  C{cls}
-                  <span className="hidden sm:inline">lass {cls}</span>
+                  <span className="sm:hidden">C{cls}</span>
+                  <span className="hidden sm:inline">Class {cls}</span>
                 </div>
                 <div className="text-sm font-bold leading-tight text-amber-950 sm:mt-1 sm:text-xl">
                   {gujaratiByClass[`class${cls}`] ?? 0}
@@ -197,8 +197,8 @@ export default function StatusPage() {
                 className="rounded-md border border-sky-100 bg-sky-50/50 px-1 py-1.5 text-center sm:rounded-xl sm:p-3.5 sm:text-left"
               >
                 <div className="text-[9px] font-medium text-sky-700 sm:text-xs">
-                  C{cls}
-                  <span className="hidden sm:inline">lass {cls}</span>
+                  <span className="sm:hidden">C{cls}</span>
+                  <span className="hidden sm:inline">Class {cls}</span>
                 </div>
                 <div className="text-sm font-bold leading-tight text-sky-950 sm:mt-1 sm:text-xl">
                   {englishByClass[`class${cls}`] ?? 0}

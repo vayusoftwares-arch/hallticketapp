@@ -27,6 +27,17 @@ export const candidatePhone = async (phone) => {
             responseType: "blob"
         }
     );
+    console.log(response.data)
+    return response.data;
+};
 
+export const candidatedetail = async (phone) => {
+    const response = await axios.post(
+        `${API_URL}/download`,
+        {
+            Phone: phone
+        },
+    );
+    console.log(response.data)
     return response.data;
 };

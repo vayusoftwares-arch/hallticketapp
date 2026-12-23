@@ -3,7 +3,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import axios from "axios";
 import { candidatePhone } from "@/api/formApi";
 
 const DownloadHallTicket = () => {

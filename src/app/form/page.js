@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { submitStudentForm } from "@/api/formApi"
+import { useRouter } from "next/navigation";
 export default function StudentForm() {
     const [formData, setFormData] = useState({
         FullName: "",
@@ -14,6 +15,7 @@ export default function StudentForm() {
         Phone: "",
         Email: "",
     });
+    const router = useRouter();
 
     const handleChange = (e) => {
         setFormData({
@@ -28,7 +30,8 @@ export default function StudentForm() {
 
         try {
             const response = await submitStudentForm(formData);
-
+            const submittedName = formData.FullName;
+            const submittedClass = formData.ClassName;
             if (response.success) {
                 alert("Form submitted successfully!");
                 setFormData({
@@ -40,6 +43,12 @@ export default function StudentForm() {
                     Phone: "",
                     Email: "",
                 });
+                // router.push("/success");
+                const query = new URLSearchParams({
+                    name: submittedName,
+                    class: submittedClass,
+                }).toString();
+                router.push(`/success?${query}`);
             }
         } catch (error) {
 

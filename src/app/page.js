@@ -46,7 +46,7 @@ const Home = () => {
           <div className="">
             <Link href="/form">
               <button className="bg-yellow-300 p-2 rounded-[5px] z-20 color-animation">
-                form Fillup /ફોર્મ ભરો
+                Form Fillup /ફોર્મ ભરો
               </button>
             </Link>
           </div>

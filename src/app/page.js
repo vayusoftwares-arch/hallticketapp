@@ -33,14 +33,7 @@ const Home = () => {
 
       {/* Hero Section */}
       <main className="relative flex-1 min-h-[500px] w-full bg-[url('/Images/bgImage.png')] bg-cover bg-center bg-no-repeat">
-        <div className="flex justify-end">
-          <Link href="/form">
-            <button className="absolute bg-yellow-300 p-2 rounded-[5px] top-3 right-3 z-20 color-animation">
-              form Fillup
-            </button>
-          </Link>
-        </div>
-        <div className="absolute inset-0 bg-black/60 flex flex-col justify-between items-center text-center text-amber-50 px-3 py-10">
+        <div className="absolute inset-0 bg-black/60 flex flex-col items-center text-center text-amber-50 px-3 py-10">
           <div className="flex h-40 w-40 items-center justify-center">
             <Image
               src="/Images/logo.png"
@@ -50,9 +43,15 @@ const Home = () => {
               className="h-full w-full object-contain"
             />
           </div>
-
+          <div className="">
+            <Link href="/form">
+              <button className="bg-yellow-300 p-2 rounded-[5px] z-20 color-animation">
+                form Fillup /ફોર્મ ભરો
+              </button>
+            </Link>
+          </div>
           {/* Main Heading */}
-          <div className="mt-[-100px] font-semibold leading-tight">
+          <div className="font-semibold leading-tight mt-[10px]">
             <p className="text-3xl sm:text-4xl md:text-5xl">
               WELCOME
             </p>
@@ -65,18 +64,19 @@ const Home = () => {
               P.P. SAVANI VIDHYAMANDIR
             </p>
 
-            <p className="text-xl sm:text-3xl md:text-4xl mt-4">
+            <p className="text-xl sm:text-3xl md:text-4xl">
               TAPI TALENT SEARCH EXAMINATION 2027
             </p>
           </div>
 
+
           {/* Footer */}
-          <div className="bg-gray-950/80 w-full py-3">
+          <div className="bg-gray-950/80 w-full p-3 mt-[90px]">
             <p className="text-sm sm:text-base">
               Developed by VayuSoftwares
+              Contact:-9867775626
             </p>
           </div>
-
         </div>
       </main>
     </div>

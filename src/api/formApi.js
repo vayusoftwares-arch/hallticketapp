@@ -31,9 +31,9 @@ export const candidatePhone = async (phone) => {
     return response.data;
 };
 
-export const candidatedetail = async (phone) => {
+export const SyllabusByMobile = async (phone) => {
     const response = await axios.post(
-        `${API_URL}/download`,
+        `${API_URL}/syllabus`,
         {
             Phone: phone
         },

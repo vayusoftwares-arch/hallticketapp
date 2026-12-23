@@ -32,6 +32,7 @@ export default function StudentForm() {
             const response = await submitStudentForm(formData);
             const submittedName = formData.FullName;
             const submittedClass = formData.ClassName;
+            const medium= formData.Medium;
             if (response.success) {
                 alert("Form submitted successfully!");
                 setFormData({
@@ -47,6 +48,7 @@ export default function StudentForm() {
                 const query = new URLSearchParams({
                     name: submittedName,
                     class: submittedClass,
+                    medium: medium,
                 }).toString();
                 router.push(`/success?${query}`);
             }
@@ -141,7 +143,7 @@ export default function StudentForm() {
                         >
                             <option value="">Select Class</option>
 
-                            {Array.from({ length: 5 }, (_, i) => (
+                            {Array.from({ length: 6 }, (_, i) => (
                                 <option key={i + 5} value={`Class ${i + 5}`}>
                                     Class {i + 5}
                                 </option>

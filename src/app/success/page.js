@@ -3,10 +3,52 @@
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
+const SYLLABUS_MAP = {
+  "Class 5": {
+    gujarati: "/syllabus/guj/TTS-syllabus-gu-5.pdf",
+    english: "/syllabus/english/TTS-syllabus-en-5.pdf",
+  },
+  "Class 6": {
+    gujarati: "/syllabus/guj/TTS-syllabus-gu-6.pdf",
+    english: "/syllabus/english/TTS-syllabus-en-6.pdf",
+  },
+  "Class 7": {
+    gujarati: "/syllabus/guj/TTS-syllabus-gu-7.pdf",
+    english: "/syllabus/english/TTS-syllabus-en-7.pdf",
+  },
+  "Class 8": {
+    gujarati: "/syllabus/guj/TTS-syllabus-gu-8.pdf",
+    english: "/syllabus/english/TTS-syllabus-en-8.pdf",
+  },
+  "Class 9": {
+    gujarati: "/syllabus/guj/TTS-syllabus-gu-9.pdf",
+    english: "/syllabus/english/TTS-syllabus-en-9.pdf",
+  },
+  "Class 10": {
+    gujarati: "/syllabus/guj/TTS-syllabus-gu-10.pdf",
+    english: "/syllabus/english/TTS-syllabus-en-10.pdf",
+  },
+};
+
+function getSyllabusPdf(className, mediumName) {
+  const normalizedClass = String(className || "").trim();
+  const normalizedMedium = String(mediumName || "").trim().toLowerCase();
+
+  const classMap = SYLLABUS_MAP[normalizedClass];
+  if (!classMap) return null;
+
+  if (normalizedMedium.includes("guj")) return classMap.gujarati;
+  if (normalizedMedium.includes("eng")) return classMap.english;
+
+  return classMap[normalizedMedium] || null;
+}
+
 const SuccessContent = () => {
   const searchParams = useSearchParams();
   const studentName = searchParams.get("name") || "Student";
   const studentClass = searchParams.get("class") || "-";
+  const studentMedium = searchParams.get("medium") || "-";
+  const syllabusUrl = getSyllabusPdf(studentClass, studentMedium);
 
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden bg-[url('/Images/mbg.png')] bg-cover bg-center bg-no-repeat md:bg-[url('/Images/dbg.png')]">
@@ -27,16 +69,47 @@ const SuccessContent = () => {
                 <span className="font-semibold text-slate-900">{studentName}</span>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between border-b border-slate-900/10 pb-2">
                 <span className="font-medium text-slate-600">Class</span>
                 <span className="font-semibold text-slate-900">{studentClass}</span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="font-medium text-slate-600">Medium</span>
+                <span className="font-semibold text-slate-900">{studentMedium}</span>
               </div>
             </div>
           </div>
 
-          {/* Niche ka extra content yahan daalo */}
+          {/* Class + Medium Syllabus Download Section */}
           <div className="w-full rounded-2xl border border-white/40 bg-white/70 p-5 text-sm text-slate-800 shadow-lg backdrop-blur-md">
-            Yahan buttons, instructions ya download section add karo.
+            <h2 className="text-base font-bold text-slate-900">
+              Exam Syllabus PDF
+            </h2>
+
+            {syllabusUrl ? (
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                <a
+                  href={syllabusUrl}
+                  download
+                  className="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-slate-800"
+                >
+                  Download ({studentClass} · {studentMedium})
+                </a>
+                <a
+                  href={syllabusUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-slate-900/20 bg-white/85 px-4 py-2.5 text-center text-sm font-semibold text-slate-900 transition hover:bg-white"
+                >
+                  View PDF
+                </a>
+              </div>
+            ) : (
+              <p className="mt-2 text-sm text-slate-600">
+                Is class aur medium ke liye syllabus PDF available nahi hai.
+              </p>
+            )}
           </div>
         </div>
       </div>

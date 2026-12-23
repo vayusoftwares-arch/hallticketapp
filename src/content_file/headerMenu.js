@@ -5,6 +5,11 @@ export const menu = [
     name: "Home",
     path: "/"
   },
+  {
+    id: 2,
+    name: "Download Syllabus",
+    path: "/syllabus"
+  },
  
   {
     id: 3,

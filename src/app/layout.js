@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import { menu } from "@/content_file/headerMenu";
+import Link from "next/link";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -22,7 +23,29 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+
+      <body className="min-h-full flex flex-col">
+        <header className="bg-gray-900 w-full px-3 py-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-between sm:px-5">
+
+        <div className="text-white font-bold text-lg text-center sm:text-xl md:text-2xl">
+          P.P. SAVANI VIDHYAMANDIR
+        </div>
+
+        <nav className="w-full flex flex-wrap justify-center items-center gap-1 sm:w-auto">
+          {menu.map((item, index) => (
+            <Link
+              href={item.path}
+              key={index}
+              className="bg-amber-500 p-2 text-xs font-bold sm:text-sm"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+      </header>
+        {children}
+      </body>
     </html>
   );
 }

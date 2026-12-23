@@ -24,3 +24,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+@keyframes colorChange {
+  0%, 100% {
+    background-color: #facc15;
+  }
+  50% {
+    background-color: #ec4899;
+  }
+}
+
+.color-animation {
+  animation: colorChange 1.5s infinite ease-in-out;
+}

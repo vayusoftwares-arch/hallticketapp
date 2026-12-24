@@ -8,7 +8,7 @@ const Home = () => {
       {/* Red Marquee Banner — Right edge ke bahar se aata hai, left ke bahar jaata hai */}
       <div className="relative w-full h-10 bg-red-600 text-white overflow-hidden shrink-0 flex items-center">
         <span className="animate-marquee-edge whitespace-nowrap font-semibold text-sm sm:text-base will-change-transform">
-          📢 તાપી જિલ્લાના સૌથી મોટા પરીક્ષાનું મહાઆયોજન! 📢 &nbsp;&nbsp;&nbsp;
+          📢 તાપી જિલ્લાની સૌથી મોટી પરીક્ષાનું મહાઆયોજન! 📢 &nbsp;&nbsp;&nbsp;
           🎓 તૈયાર થઈ જાઓ એક ભવ્ય શૈક્ષણિક સ્પર્ધા માટે! &nbsp;&nbsp;&nbsp;
           PP SAVANI VIDHYAMANDIR લઈને આવી રહ્યું છે તાપી જિલ્લાની સૌથી મોટી પરીક્ષા! &nbsp;&nbsp;&nbsp;
           📅 તારીખ: 31 જાન્યુઆરી, 2027 &nbsp;&nbsp;&nbsp;

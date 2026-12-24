@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 const MAP_EMBED_SRC =
@@ -36,6 +36,39 @@ const SYLLABUS_MAP = {
   },
 };
 
+const EXPERTISE_SLIDES = [
+  {
+    image: "/Images/corosel/img1.jpg",
+    title: "Advanced Computer Lab",
+    description:
+      "Modern Computer Lab with Advanced Technology!Empowering Students with Practical Digital Skills.",
+  },
+  {
+    image: "/Images/corosel/img2.jpg",
+    title: "Dedicated Dance Room",
+    description:
+      "Dedicated Dance Room for Creative Expression!Encouraging Students to Explore Talent, Rhythm & Confidence.",
+  },
+  {
+    image: "/Images/corosel/img3.jpg",
+    title: "Biology Laboratory",
+    description:
+      "Well-Equipped Biology Laboratory for Practical Learning!Explore Life Sciences Through Experiments & Discovery.",
+  },
+  {
+    image: "/Images/corosel/img4.jpg",
+    title: "Physics Laboratory",
+    description:
+      "Advanced Physics Laboratory for Hands-On Learning!Discover the Laws of Nature Through Experiments & Innovation.",
+  },
+  {
+    image: "/Images/corosel/img5.jpg",
+    title: "Chemistry Laboratory",
+    description:
+      "🧪 Well-Equipped Chemistry Laboratory for Practical Learning!Explore Chemical Reactions Through Experiments & Scientific Discovery.",
+  },
+];
+
 function getSyllabusPdf(className, mediumName) {
   const normalizedClass = String(className || "").trim();
   const normalizedMedium = String(mediumName || "").trim().toLowerCase();
@@ -48,6 +81,42 @@ function getSyllabusPdf(className, mediumName) {
 
   return classMap[normalizedMedium] || null;
 }
+
+const ExpertiseImagesOnly = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % EXPERTISE_SLIDES.length);
+    }, 3500);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const current = EXPERTISE_SLIDES[activeIndex];
+
+  return (
+    <div className="w-full text-center text-black">
+      <div className="relative h-52 w-full overflow-hidden">
+        {EXPERTISE_SLIDES.map((slide, idx) => (
+          <img
+            key={slide.image}
+            src={slide.image}
+            alt={slide.title}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+              idx === activeIndex
+                ? "scale-100 opacity-100"
+                : "scale-105 opacity-0 pointer-events-none"
+            }`}
+          />
+        ))}
+      </div>
+
+      <p className="mt-2 text-sm font-bold">{current.title}</p>
+      <p className="mt-0.5 text-xs text-blue-950">{current.description}</p>
+    </div>
+  );
+};
 
 const SuccessContent = () => {
   const searchParams = useSearchParams();
@@ -66,7 +135,8 @@ const SuccessContent = () => {
               Thank you for registration
             </h1>
             <p className="mt-1 text-center text-sm text-slate-600">
-              Welcome, <span className="font-semibold text-slate-900">{studentName}</span>!
+              Welcome,{" "}
+              <span className="font-semibold text-slate-900">{studentName}</span>!
             </p>
 
             <div className="mt-6 space-y-3 text-sm">
@@ -145,6 +215,9 @@ const SuccessContent = () => {
               />
             </div>
           </div>
+
+          {/* Cardless Auto-Animated Images + Text */}
+          <ExpertiseImagesOnly />
         </div>
       </div>
     </main>

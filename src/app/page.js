@@ -5,6 +5,20 @@ import Image from "next/image";
 const Home = () => {
   return (
     <div className="h-dvh w-full overflow-hidden flex flex-col bg-[url('/Images/bgImage.png')] bg-cover bg-center bg-no-repeat">
+      {/* Red Marquee Banner — Right edge ke bahar se aata hai, left ke bahar jaata hai */}
+      <div className="relative w-full h-10 bg-red-600 text-white overflow-hidden shrink-0 flex items-center">
+        <span className="animate-marquee-edge whitespace-nowrap font-semibold text-sm sm:text-base will-change-transform">
+          📢 તાપી જિલ્લાના સૌથી મોટા પરીક્ષાનું મહાઆયોજન! 📢 &nbsp;&nbsp;&nbsp;
+          🎓 તૈયાર થઈ જાઓ એક ભવ્ય શૈક્ષણિક સ્પર્ધા માટે! &nbsp;&nbsp;&nbsp;
+          PP SAVANI VIDHYAMANDIR લઈને આવી રહ્યું છે તાપી જિલ્લાની સૌથી મોટી પરીક્ષા! &nbsp;&nbsp;&nbsp;
+          📅 તારીખ: 31 જાન્યુઆરી, 2027 &nbsp;&nbsp;&nbsp;
+          ✨ તમારી પ્રતિભા સાબિત કરવાની સુવર્ણ તક! ✨ જ્ઞાન, આત્મવિશ્વાસ અને સફળતા તરફનું એક નવું પગલું! &nbsp;&nbsp;&nbsp;
+          📞 વધુ માહિતી અને કોઈપણ પૂછપરછ માટે સંપર્ક કરો: 9867775626 &nbsp;&nbsp;&nbsp;
+          🚀 તો રાહ શેની જુઓ છો? તૈયાર થઈ જાઓ આ ભવ્ય પરીક્ષાનો ભાગ બનવા માટે! &nbsp;&nbsp;&nbsp;
+          PP SAVANI VIDHYAMANDIR — તમારા ઉજ્જવળ ભવિષ્યની શરૂઆત અહીંથી!
+        </span>
+      </div>
+
       {/* Main Content */}
       <main className="flex-1 min-h-0 w-full bg-black/60 flex flex-col items-center justify-between text-center text-amber-50 px-3 pt-4 pb-0">
         <div className="flex flex-col items-center justify-center my-auto">
@@ -30,13 +44,9 @@ const Home = () => {
 
           {/* Main Heading */}
           <div className="font-semibold leading-tight mt-[10px]">
-            <p className="text-2xl sm:text-4xl md:text-5xl">
-              WELCOME
-            </p>
+            <p className="text-2xl sm:text-4xl md:text-5xl">WELCOME</p>
 
-            <p className="text-lg sm:text-3xl md:text-4xl my-1">
-              To
-            </p>
+            <p className="text-lg sm:text-3xl md:text-4xl my-1">To</p>
 
             <p className="text-xl sm:text-4xl md:text-5xl">
               P.P. SAVANI VIDHYAMANDIR
@@ -55,6 +65,24 @@ const Home = () => {
           </p>
         </footer>
       </main>
+
+      <style>{`
+        @keyframes marqueeEdge {
+          0% {
+            transform: translateX(100vw);
+          }
+          100% {
+            transform: translateX(-100%);
+          }
+        }
+        .animate-marquee-edge {
+          display: inline-block;
+          animation: marqueeEdge 45s linear infinite;
+        }
+        .animate-marquee-edge:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
     </div>
   );
 };

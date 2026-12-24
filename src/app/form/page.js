@@ -114,7 +114,7 @@ export default function StudentForm() {
                     {/* Student Full Name */}
                     <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-700">
-                            Student Full Name
+                            Student Full Name / વિદ્યાર્થીનું પૂરું નામ
                         </label>
 
                         <input
@@ -131,7 +131,7 @@ export default function StudentForm() {
                     {/* Class */}
                     <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-700">
-                            Class
+                            Class / ધોરણ
                         </label>
 
                         <select
@@ -154,7 +154,7 @@ export default function StudentForm() {
                     {/* Medium */}
                     <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-700">
-                            Medium
+                            Medium / માધ્યમ
                         </label>
 
                         <select
@@ -173,7 +173,7 @@ export default function StudentForm() {
                     {/* School Name */}
                     <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-700">
-                            Your School Name
+                            Your School Name / શાળાનું નામ
                         </label>
 
                         <input
@@ -190,7 +190,7 @@ export default function StudentForm() {
                     {/* Address */}
                     <div className="sm:col-span-2">
                         <label className="mb-2 block text-sm font-semibold text-slate-700">
-                            Address
+                            Address / સરનામું
                         </label>
 
                         <textarea
@@ -207,7 +207,7 @@ export default function StudentForm() {
                     {/* Phone */}
                     <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-700">
-                            Phone Number
+                            Phone Number /  ફોન નંબર
                         </label>
 
                         <input

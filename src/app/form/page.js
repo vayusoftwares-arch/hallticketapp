@@ -13,7 +13,7 @@ export default function StudentForm() {
         SchoolName: "",
         Address: "",
         Phone: "",
-        Email: "",
+        // Email: "",
     });
     const router = useRouter();
 
@@ -42,7 +42,7 @@ export default function StudentForm() {
                     SchoolName: "",
                     Address: "",
                     Phone: "",
-                    Email: "",
+                    // Email: "",
                 });
                 // router.push("/success");
                 const query = new URLSearchParams({
@@ -232,7 +232,7 @@ export default function StudentForm() {
                     </div>
 
                     {/* Email */}
-                    <div>
+                    {/* <div>
                         <label className="mb-2 block text-sm font-semibold text-slate-700">
                             Email Address
                         </label>
@@ -246,7 +246,7 @@ export default function StudentForm() {
                             className="w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3.5 text-slate-700 placeholder:text-slate-400 outline-none transition-all duration-300 hover:border-blue-300 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
                             required
                         />
-                    </div>
+                    </div> */}
 
                     {/* Submit Button */}
                     <div className="pt-3 sm:col-span-2">

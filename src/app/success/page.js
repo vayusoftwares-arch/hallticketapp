@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-
+import {EXPERTISE_SLIDES} from "@/content_file/coroselImages.js"
 const MAP_EMBED_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.5508738089147!2d73.4292986740125!3d21.13046468428002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be078ce451f1b81%3A0xcb2a8caaa4bde2d8!2sP%20P%20Savani%20Vidhyamandir%20-%20Vyara!5e0!3m2!1sen!2sin!4v1798052260571!5m2!1sen!2sin";
 
@@ -36,38 +36,38 @@ const SYLLABUS_MAP = {
   },
 };
 
-const EXPERTISE_SLIDES = [
-  {
-    image: "/Images/corosel/img1.jpg",
-    title: "Advanced Computer Lab",
-    description:
-      "Modern Computer Lab with Advanced Technology!Empowering Students with Practical Digital Skills.",
-  },
-  {
-    image: "/Images/corosel/img2.jpg",
-    title: "Dedicated Dance Room",
-    description:
-      "Dedicated Dance Room for Creative Expression!Encouraging Students to Explore Talent, Rhythm & Confidence.",
-  },
-  {
-    image: "/Images/corosel/img3.jpg",
-    title: "Biology Laboratory",
-    description:
-      "Well-Equipped Biology Laboratory for Practical Learning!Explore Life Sciences Through Experiments & Discovery.",
-  },
-  {
-    image: "/Images/corosel/img4.jpg",
-    title: "Physics Laboratory",
-    description:
-      "Advanced Physics Laboratory for Hands-On Learning!Discover the Laws of Nature Through Experiments & Innovation.",
-  },
-  {
-    image: "/Images/corosel/img5.jpg",
-    title: "Chemistry Laboratory",
-    description:
-      "🧪 Well-Equipped Chemistry Laboratory for Practical Learning!Explore Chemical Reactions Through Experiments & Scientific Discovery.",
-  },
-];
+// const EXPERTISE_SLIDES = [
+//   {
+//     image: "/Images/corosel/img1.jpg",
+//     title: "Advanced Computer Lab",
+//     description:
+//       "Modern Computer Lab with Advanced Technology!Empowering Students with Practical Digital Skills.",
+//   },
+//   {
+//     image: "/Images/corosel/img2.jpg",
+//     title: "Dedicated Dance Room",
+//     description:
+//       "Dedicated Dance Room for Creative Expression!Encouraging Students to Explore Talent, Rhythm & Confidence.",
+//   },
+//   {
+//     image: "/Images/corosel/img3.jpg",
+//     title: "Biology Laboratory",
+//     description:
+//       "Well-Equipped Biology Laboratory for Practical Learning!Explore Life Sciences Through Experiments & Discovery.",
+//   },
+//   {
+//     image: "/Images/corosel/img4.jpg",
+//     title: "Physics Laboratory",
+//     description:
+//       "Advanced Physics Laboratory for Hands-On Learning!Discover the Laws of Nature Through Experiments & Innovation.",
+//   },
+//   {
+//     image: "/Images/corosel/img5.jpg",
+//     title: "Chemistry Laboratory",
+//     description:
+//       "🧪 Well-Equipped Chemistry Laboratory for Practical Learning!Explore Chemical Reactions Through Experiments & Scientific Discovery.",
+//   },
+// ];
 
 function getSyllabusPdf(className, mediumName) {
   const normalizedClass = String(className || "").trim();

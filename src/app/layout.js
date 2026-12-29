@@ -19,9 +19,9 @@ export const metadata = {
   description:
     "Tapi Talent Search Examination 2027 — Online registration, syllabus & hall ticket portal (Vyara).",
   icons: {
-    icon: "/Images/logo.png",
-    shortcut: "/Images/logo.png",
-    apple: "/Images/logo.png",
+    icon: "/Images/logo12.jpg",
+    shortcut: "/Images/logo12.jpg",
+    apple: "/Images/logo12.jpg",
   },
   openGraph: {
     title: "P.P. Savani Vidhyamandir — Tapi Talent Search Examination",
@@ -31,7 +31,7 @@ export const metadata = {
     siteName: "P.P. Savani Vidhyamandir",
     images: [
       {
-        url: "/Images/logo.png",
+        url: "/Images/logo12.jpg",
         width: 1200,
         height: 630,
         alt: "P.P. Savani Vidhyamandir — Tapi Talent Search Examination",
@@ -44,7 +44,7 @@ export const metadata = {
     title: "P.P. Savani Vidhyamandir — Tapi Talent Search Examination",
     description:
       "Online registration, syllabus PDFs, and hall ticket download for P.P. Savani Vidhyamandir, Vyara.",
-    images: ["/Images/logo.png"],
+    images: ["/Images/logo12.jpg"],
   },
 };
 

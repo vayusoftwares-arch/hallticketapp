@@ -1,11 +1,13 @@
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
 
 const Home = () => {
   return (
-    <div className="h-dvh w-full overflow-hidden flex flex-col bg-[url('/Images/bgImage.png')] bg-cover bg-center bg-no-repeat">
-      {/* Red Marquee Banner — Right edge ke bahar se aata hai, left ke bahar jaata hai */}
+    <div className="min-h-dvh w-full overflow-y-auto overflow-x-hidden flex flex-col bg-[url('/Images/bgImage.png')] bg-cover bg-center bg-no-repeat">
+
+      {/* Red Marquee Banner */}
       <div className="relative w-full h-10 bg-red-600 text-white overflow-hidden shrink-0 flex items-center">
         <span className="animate-marquee-edge whitespace-nowrap font-semibold text-sm sm:text-base will-change-transform">
           📢 તાપી જિલ્લાની સૌથી મોટી પરીક્ષાનું મહાઆયોજન! 📢 &nbsp;&nbsp;&nbsp;
@@ -19,11 +21,37 @@ const Home = () => {
         </span>
       </div>
 
+      {/* Hero Image - Mobile */}
+      <div className="block sm:hidden w-full shrink-0">
+        <Image
+          src="/Images/hero.png"
+          alt="Mobile Hero"
+          width={768}
+          height={300}
+          priority
+          className="w-full h-auto"
+        />
+      </div>
+
+      {/* Hero Image - Desktop */}
+      <div className="hidden sm:block w-full h-[220px] md:h-[250px] lg:h-[280px] shrink-0 overflow-hidden">
+        <Image
+          src="/Images/hero.png"
+          alt="Desktop Hero"
+          width={1920}
+          height={450}
+          priority
+          className="w-full h-full object-fill"
+        />
+      </div>
+
       {/* Main Content */}
-      <main className="flex-1 min-h-0 w-full bg-black/60 flex flex-col items-center justify-between text-center text-amber-50 px-3 pt-4 pb-0">
+      <main className="flex-1 w-full bg-black/60 flex flex-col items-center justify-between text-center text-amber-50 px-3 pt-2 pb-0">
+
         <div className="flex flex-col items-center justify-center my-auto">
-          {/* Same Logo Size */}
-          <div className="flex h-40 w-40 shrink-0 items-center justify-center">
+
+          {/* School Logo */}
+          <div className="flex h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40 shrink-0 items-center justify-center">
             <Image
               src="/Images/logo.png"
               alt="School Logo"
@@ -33,20 +61,25 @@ const Home = () => {
             />
           </div>
 
-          {/* Same Button Size */}
+          {/* Form Fillup Button */}
           <div className="mt-2 shrink-0">
-            <Link href="/form">
-              <button className="bg-yellow-300 text-black font-semibold p-2 rounded-[5px] z-20 color-animation cursor-pointer">
-                form Fillup /ફોર્મ ભરો
-              </button>
+            <Link
+              href="/form"
+              className="inline-block bg-yellow-300 text-black font-semibold p-2 rounded-[5px] z-20 color-animation cursor-pointer"
+            >
+              FORM FILLUP /ફોર્મ ભરો
             </Link>
           </div>
 
           {/* Main Heading */}
           <div className="font-semibold leading-tight mt-[10px]">
-            <p className="text-2xl sm:text-4xl md:text-5xl">WELCOME</p>
+            <p className="text-2xl sm:text-4xl md:text-5xl">
+              WELCOME
+            </p>
 
-            <p className="text-lg sm:text-3xl md:text-4xl my-1">To</p>
+            <p className="text-lg sm:text-3xl md:text-4xl my-1">
+              To
+            </p>
 
             <p className="text-xl sm:text-4xl md:text-5xl">
               P.P. SAVANI VIDHYAMANDIR
@@ -56,16 +89,19 @@ const Home = () => {
               TAPI TALENT SEARCH EXAMINATION 2027
             </p>
           </div>
+
         </div>
 
-        {/* Footer — Same screen bottom, no scroll */}
+        {/* Footer */}
         <footer className="bg-gray-950/80 w-full p-3 shrink-0">
           <p className="text-sm sm:text-base">
             Developed by VayuSoftwares Contact:-9867775626
           </p>
         </footer>
+
       </main>
 
+      {/* Marquee Animation */}
       <style>{`
         @keyframes marqueeEdge {
           0% {
@@ -75,14 +111,17 @@ const Home = () => {
             transform: translateX(-100%);
           }
         }
+
         .animate-marquee-edge {
           display: inline-block;
           animation: marqueeEdge 45s linear infinite;
         }
+
         .animate-marquee-edge:hover {
           animation-play-state: paused;
         }
       `}</style>
+
     </div>
   );
 };

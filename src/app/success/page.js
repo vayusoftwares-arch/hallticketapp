@@ -1,8 +1,9 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import {EXPERTISE_SLIDES} from "@/content_file/coroselImages.js"
+import Link from "next/link";
+
 const MAP_EMBED_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.5508738089147!2d73.4292986740125!3d21.13046468428002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be078ce451f1b81%3A0xcb2a8caaa4bde2d8!2sP%20P%20Savani%20Vidhyamandir%20-%20Vyara!5e0!3m2!1sen!2sin!4v1798052260571!5m2!1sen!2sin";
 
@@ -36,38 +37,12 @@ const SYLLABUS_MAP = {
   },
 };
 
-// const EXPERTISE_SLIDES = [
-//   {
-//     image: "/Images/corosel/img1.jpg",
-//     title: "Advanced Computer Lab",
-//     description:
-//       "Modern Computer Lab with Advanced Technology!Empowering Students with Practical Digital Skills.",
-//   },
-//   {
-//     image: "/Images/corosel/img2.jpg",
-//     title: "Dedicated Dance Room",
-//     description:
-//       "Dedicated Dance Room for Creative Expression!Encouraging Students to Explore Talent, Rhythm & Confidence.",
-//   },
-//   {
-//     image: "/Images/corosel/img3.jpg",
-//     title: "Biology Laboratory",
-//     description:
-//       "Well-Equipped Biology Laboratory for Practical Learning!Explore Life Sciences Through Experiments & Discovery.",
-//   },
-//   {
-//     image: "/Images/corosel/img4.jpg",
-//     title: "Physics Laboratory",
-//     description:
-//       "Advanced Physics Laboratory for Hands-On Learning!Discover the Laws of Nature Through Experiments & Innovation.",
-//   },
-//   {
-//     image: "/Images/corosel/img5.jpg",
-//     title: "Chemistry Laboratory",
-//     description:
-//       "🧪 Well-Equipped Chemistry Laboratory for Practical Learning!Explore Chemical Reactions Through Experiments & Scientific Discovery.",
-//   },
-// ];
+const STATS = [
+  { value: 40, suffix: "+", label: "Experienced Teachers" },
+  { value: 7, suffix: "+", label: "Modern Labs & Facilities" },
+  { value: 100, suffix: "%", label: "Safe & CCTV Campus" },
+  { value: 3000, suffix: "+", label: "Students Growing Together" },
+];
 
 function getSyllabusPdf(className, mediumName) {
   const normalizedClass = String(className || "").trim();
@@ -82,39 +57,82 @@ function getSyllabusPdf(className, mediumName) {
   return classMap[normalizedMedium] || null;
 }
 
-const ExpertiseImagesOnly = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+const CounterItem = ({ value, suffix, label, start }) => {
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % EXPERTISE_SLIDES.length);
-    }, 3500);
+    if (!start) return;
 
-    return () => clearInterval(timer);
-  }, []);
+    const duration = 1200;
+    const startTime = performance.now();
 
-  const current = EXPERTISE_SLIDES[activeIndex];
+    const animate = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(eased * value));
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(value);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [start, value]);
 
   return (
-    <div className="w-full text-center text-black">
-      <div className="relative h-52 w-full overflow-hidden">
-        {EXPERTISE_SLIDES.map((slide, idx) => (
-          <img
-            key={slide.image}
-            src={slide.image}
-            alt={slide.title}
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
-              idx === activeIndex
-                ? "scale-100 opacity-100"
-                : "scale-105 opacity-0 pointer-events-none"
-            }`}
+    <div className="flex flex-col items-center justify-center rounded-xl bg-white/60 px-2 py-3 text-center">
+      <p className="text-2xl font-extrabold text-slate-900">
+        {count}
+        {suffix}
+      </p>
+      <p className="mt-0.5 text-[11px] font-medium leading-tight text-slate-700">
+        {label}
+      </p>
+    </div>
+  );
+};
+
+const TrustStatsStrip = () => {
+  const sectionRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="w-full rounded-2xl border border-white/40 bg-white/75 p-4 text-slate-900 shadow-lg backdrop-blur-md"
+    >
+      <div className="grid grid-cols-2 gap-2.5">
+        {STATS.map((stat) => (
+          <CounterItem
+            key={stat.label}
+            value={stat.value}
+            suffix={stat.suffix}
+            label={stat.label}
+            start={visible}
           />
         ))}
       </div>
-
-      <p className="mt-2 text-sm font-bold">{current.title}</p>
-      <p className="mt-0.5 text-xs text-blue-950">{current.description}</p>
-    </div>
+    </section>
   );
 };
 
@@ -156,6 +174,16 @@ const SuccessContent = () => {
               </div>
             </div>
           </div>
+
+          {/* download button */}
+          <nav className="w-full flex flex-wrap justify-center items-center gap-1 sm:w-auto">
+            <Link
+              href={"/download"}
+              className="bg-slate-900 text-white p-2 text-xs font-bold sm:text-sm"
+            >
+              Download HAll TICKET
+            </Link>
+          </nav>
 
           {/* Class + Medium Syllabus Download Section */}
           <div className="w-full rounded-2xl border border-white/40 bg-white/70 p-5 text-sm text-slate-800 shadow-lg backdrop-blur-md">
@@ -216,8 +244,17 @@ const SuccessContent = () => {
             </div>
           </div>
 
-          {/* Cardless Auto-Animated Images + Text */}
-          <ExpertiseImagesOnly />
+          {/* Two Full Images */}
+          <div className="flex w-full flex-col gap-4">
+            <img
+              src="/Images/admition.png"
+              alt="Exam Banner 1"
+              className="h-auto w-full rounded-2xl object-cover shadow-lg"
+            />
+          </div>
+
+          {/* Trust Numbers Counter Strip */}
+          <TrustStatsStrip />
         </div>
       </div>
     </main>

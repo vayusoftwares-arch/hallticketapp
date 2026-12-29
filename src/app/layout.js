@@ -34,6 +34,7 @@ export const metadata = {
         url: "/Images/logo12.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "P.P. Savani Vidhyamandir — Tapi Talent Search Examination",
       },
     ],
